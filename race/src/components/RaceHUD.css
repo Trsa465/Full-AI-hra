@@ -1,0 +1,580 @@
+.hud-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #f4f6f9;
+  user-select: none;
+  z-index: 20;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  font-family: 'Consolas', 'Courier New', monospace;
+}
+
+/* Horní lišta */
+.hud-topbar {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(12, 15, 22, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 8px 14px;
+  backdrop-filter: blur(8px);
+}
+
+.hud-f1-badge {
+  background: #e10600;
+  color: #ffffff;
+  font-weight: 900;
+  font-style: italic;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+.hud-title {
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1.2px;
+}
+
+.hud-lap-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(12, 15, 22, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 8px 18px;
+  backdrop-filter: blur(8px);
+}
+
+.hud-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hud-stat-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #9aa4b2;
+  font-weight: 700;
+}
+
+.hud-stat-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.hud-stat-value small {
+  font-size: 12px;
+  color: #9aa4b2;
+  margin-left: 2px;
+}
+
+.hud-stat-value.highlight {
+  color: #ff3b30;
+}
+
+.hud-stat-value.best {
+  color: #c084fc;
+}
+
+.hud-divider {
+  width: 1px;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.hud-btn {
+  background: rgba(16, 20, 29, 0.88);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.hud-btn:hover {
+  background: rgba(34, 42, 58, 0.95);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.hud-btn.active {
+  border-color: #22c55e;
+}
+
+.hud-btn.warn {
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+
+/* Startovní semafor F1 */
+.hud-lights-wrapper {
+  position: absolute;
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-lights-gantry {
+  display: flex;
+  gap: 14px;
+  background: #111318;
+  border: 2px solid #2b303c;
+  border-radius: 12px;
+  padding: 12px 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+}
+
+.hud-light-column {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: #090b0e;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.hud-light-bulb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #22262f;
+  border: 1px solid #353b48;
+  transition: background 0.08s ease, box-shadow 0.08s ease;
+}
+
+.hud-light-bulb.red-on {
+  background: #ff1e00;
+  border-color: #ff8a7a;
+  box-shadow: 0 0 16px #ff1e00, 0 0 32px rgba(255, 30, 0, 0.8);
+}
+
+.hud-lights-caption {
+  background: rgba(12, 15, 22, 0.85);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Upozornění mimo trať */
+.hud-offtrack-banner {
+  position: absolute;
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(220, 38, 38, 0.92);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.8px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.45);
+}
+
+/* Živé pořadí */
+.hud-standings {
+  position: absolute;
+  top: 82px;
+  left: 16px;
+  width: 230px;
+  background: rgba(12, 15, 22, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+}
+
+.hud-panel-header {
+  background: rgba(255, 255, 255, 0.06);
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #9aa4b2;
+}
+
+.hud-standings-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+}
+
+.hud-driver-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.hud-driver-row.is-player {
+  background: rgba(225, 6, 0, 0.25);
+  font-weight: 800;
+}
+
+.hud-driver-pos {
+  width: 16px;
+  text-align: right;
+  font-weight: 800;
+  color: #cbd5e1;
+}
+
+.hud-team-stripe {
+  width: 4px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.hud-driver-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hud-driver-gap {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* Minimapa */
+.hud-minimap {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  width: 164px;
+  height: 164px;
+  background: rgba(12, 15, 22, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 6px;
+  backdrop-filter: blur(8px);
+}
+
+.hud-minimap-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Telemetrie vpravo dole */
+.hud-telemetry {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 280px;
+  background: rgba(12, 15, 22, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 12px 14px;
+  backdrop-filter: blur(8px);
+}
+
+.hud-rpm-bar {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.hud-led {
+  height: 8px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.hud-led.led-green.lit {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.hud-led.led-red.lit {
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+.hud-led.led-blue.lit {
+  background: #3b82f6;
+  box-shadow: 0 0 8px #3b82f6;
+}
+
+.hud-telemetry-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hud-speed-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-speed-value {
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.hud-speed-unit {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9aa4b2;
+  margin-top: 2px;
+}
+
+.hud-gear-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 4px 12px;
+}
+
+.hud-gear-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: #9aa4b2;
+}
+
+.hud-gear-value {
+  font-size: 28px;
+  font-weight: 900;
+  color: #38bdf8;
+  line-height: 1.1;
+}
+
+.hud-status-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.hud-drs-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #64748b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hud-drs-badge.drs-ready {
+  color: #fde047;
+  border-color: #eab308;
+}
+
+.hud-drs-badge.drs-active {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #4ade80;
+  box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+}
+
+.hud-rpm-text {
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+/* Modální okna (Menu & Konec závodu) */
+.hud-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 9, 14, 0.76);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 40;
+  padding: 16px;
+}
+
+.hud-modal {
+  width: 100%;
+  max-width: 520px;
+  background: #111622;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 4px solid #e10600;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  text-align: center;
+}
+
+.hud-modal-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: #ff4d4d;
+  margin-bottom: 8px;
+}
+
+.hud-modal-title {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.hud-modal-desc {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.hud-keys-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 22px;
+  text-align: left;
+}
+
+.hud-key-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: #e2e8f0;
+}
+
+.hud-key-item kbd {
+  display: inline-block;
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-right: 2px;
+}
+
+.hud-primary-btn {
+  width: 100%;
+  background: #e10600;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 20px;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.hud-primary-btn:hover {
+  background: #ff1e00;
+  transform: translateY(-1px);
+}
+
+.hud-finish-summary {
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.hud-finish-summary span {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.hud-finish-table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.hud-finish-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.hud-finish-row.is-player {
+  background: rgba(225, 6, 0, 0.25);
+  border: 1px solid rgba(225, 6, 0, 0.5);
+  font-weight: 800;
+}
+
+/* Modální okna (Menu & Konec závodu) */
+.hud-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 9, 14, 0.42);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 40;
+  padding: 24px;
+}
+
+.hud-modal {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 520px;
+  background: rgba(17, 22, 34, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 4px solid #e10600;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  text-align: center;
+}

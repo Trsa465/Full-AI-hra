@@ -1,0 +1,496 @@
+.editor-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #0f172a;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #f8fafc;
+  user-select: none;
+}
+
+.editor-canvas-host {
+  position: fixed;
+  inset: 0;
+}
+
+/* Horní lišta */
+.editor-topbar {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  height: 54px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  background: rgba(15, 20, 31, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 3px solid #e10600;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+}
+
+.editor-topbar-left,
+.editor-topbar-right,
+.editor-mode-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ed-map-name-input {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 7px;
+  padding: 6px 10px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  width: 185px;
+}
+
+.ed-map-name-input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.ed-mode-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  border-radius: 7px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.ed-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.ed-mode-btn.active {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.ed-mode-btn.danger.active {
+  background: #dc2626;
+  border-color: #f87171;
+  color: #ffffff;
+}
+
+.ed-btn {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.ed-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ed-btn.small {
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+.ed-btn.primary {
+  background: #16a34a;
+  border-color: #22c55e;
+  color: #ffffff;
+}
+
+.ed-btn.primary:hover {
+  background: #15803d;
+}
+
+.ed-btn.accent {
+  background: #e10600;
+  border-color: #ff4d4d;
+  color: #ffffff;
+}
+
+.ed-btn.accent:hover {
+  background: #b91c1c;
+}
+
+.ed-btn.secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+}
+
+.ed-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ed-btn.warn {
+  background: rgba(220, 38, 38, 0.22);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+/* Levý ovládací panel (Trať, Svodidla, Okolí) */
+.editor-left-panel {
+  position: fixed;
+  top: 78px;
+  left: 12px;
+  width: 265px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ed-section {
+  background: rgba(15, 20, 31, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 11px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ed-section-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+}
+
+.ed-theme-row,
+.ed-barrier-select {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ed-chip {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ed-chip.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.ed-action-full {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ed-action-full:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ed-action-full.highlight {
+  background: rgba(225, 6, 0, 0.24);
+  border-color: rgba(225, 6, 0, 0.6);
+}
+
+.ed-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.ed-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+}
+
+.ed-slider input[type='range'] {
+  width: 100%;
+  accent-color: #e10600;
+}
+
+/* Pravá knihovna 3D modelů */
+.editor-right-library {
+  position: fixed;
+  top: 78px;
+  right: 12px;
+  bottom: 46px;
+  width: 315px;
+  z-index: 25;
+  background: rgba(15, 20, 31, 0.94);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 3px solid #e10600;
+  border-radius: 12px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+}
+
+.ed-lib-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 8px;
+}
+
+.ed-lib-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.ed-lib-sub {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 3px;
+}
+
+.ed-lib-sub code {
+  color: #38bdf8;
+}
+
+.ed-cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.ed-cat-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ed-cat-pill.active {
+  background: #e10600;
+  border-color: #ff4d4d;
+  color: #ffffff;
+}
+
+.ed-model-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 2px;
+}
+
+.ed-model-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: #f8fafc;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.ed-model-card:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.ed-model-card.selected {
+  background: rgba(225, 6, 0, 0.24);
+  border-color: #e10600;
+}
+
+.ed-model-badge {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #38bdf8;
+}
+
+.ed-model-badge.custom {
+  color: #facc15;
+}
+
+.ed-model-name {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.ed-model-file {
+  font-size: 10.5px;
+  color: #94a3b8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.ed-upload-btn {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px dashed rgba(56, 189, 248, 0.55);
+  color: #7dd3fc;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ed-upload-btn:hover {
+  background: rgba(56, 189, 248, 0.24);
+}
+
+.ed-transform-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 9px 10px;
+  border-radius: 8px;
+}
+
+/* Spodní stavový řádek */
+.editor-bottom-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  height: 28px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: rgba(15, 20, 31, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.editor-toast {
+  position: fixed;
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Modální okno uložených map */
+.editor-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.editor-modal {
+  width: 100%;
+  max-width: 460px;
+  background: #111624;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 3px solid #e10600;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ed-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ed-modal-header h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.ed-empty-msg {
+  font-size: 13px;
+  color: #94a3b8;
+  margin: 8px 0;
+}
+
+.ed-saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.ed-saved-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.ed-saved-name {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.ed-saved-meta {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.ed-saved-actions {
+  display: flex;
+  gap: 6px;
+}
